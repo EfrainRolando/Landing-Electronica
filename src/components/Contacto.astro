@@ -1,0 +1,55 @@
+---
+// El formulario no envía nada a un servidor: arma el mensaje y abre WhatsApp con el texto listo.
+import { negocio, waLink } from '../data/negocio';
+---
+
+<section class="band" id="contacto">
+  <div class="wrap">
+    <div class="info">
+      <h2>Contanos qué le pasa a tu equipo</h2>
+      <p><strong>WhatsApp y teléfono</strong>{negocio.telefonoVisible}</p>
+      <p><strong>Dirección</strong>{negocio.direccion}</p>
+      <p><strong>Horario</strong>{negocio.horario}</p>
+    </div>
+
+    <form id="form-wa" data-wa={waLink()}>
+      <label>Nombre<input name="nombre" required autocomplete="name" /></label>
+      <label>Equipo
+        <select name="equipo">
+          <option>Notebook</option><option>PC</option><option>PS4 / PS5</option>
+          <option>Joystick</option><option>Televisor</option><option>Otro</option>
+        </select>
+      </label>
+      <label class="full">Marca y modelo<input name="modelo" placeholder="Ej.: Lenovo IdeaPad 3" /></label>
+      <label class="full">¿Qué le pasa?<textarea name="falla" rows="4" required placeholder="Ej.: no enciende, se calienta, no da imagen…"></textarea></label>
+      <button class="btn full" type="submit">Enviar consulta por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  section { background: var(--bg2); border-top: 1px solid var(--line); }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; }
+  .info { display: grid; gap: 14px; align-content: start; }
+  .info p { margin: 0; color: var(--soft); }
+  .info strong { color: var(--ink); display: block; }
+  form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  label { display: grid; gap: 6px; font-size: 15px; font-weight: 500; }
+  .full { grid-column: 1 / -1; justify-content: center; }
+  input, select, textarea { font: 16px Inter, sans-serif; padding: 11px 12px; border: 1.5px solid #24345a; border-radius: 8px; background: var(--bg); color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--led); border-color: var(--led); }
+  @media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { form { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#form-wa')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const v = (k: string) => String(d.get(k) ?? '').trim();
+    const modelo = v('modelo') ? ` (${v('modelo')})` : '';
+    const texto = `¡Hola! Soy ${v('nombre')}. Tengo un/a ${v('equipo')}${modelo}. Le pasa: ${v('falla')}`;
+    window.location.href = `${form.dataset.wa}?text=${encodeURIComponent(texto)}`;
+  });
+</script>

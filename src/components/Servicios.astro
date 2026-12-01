@@ -1,0 +1,59 @@
+---
+import { reparaciones, service } from '../data/negocio';
+---
+
+<section class="band" id="servicios">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Qué reparamos</h2>
+      <p>Trabajamos con todas las marcas. Si tu equipo no está en la lista, escribinos igual: casi siempre tiene arreglo.</p>
+    </div>
+    <div class="equipos">
+      {reparaciones.map((r) => (
+        <div class="equipo">
+          <svg viewBox="0 0 56 56" fill="none" stroke="#4cc9ff" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true" set:html={r.icono} />
+          <h3>{r.titulo}</h3>
+        </div>
+      ))}
+    </div>
+
+    <div class="service">
+      <div>
+        <h2>Service y mantenimiento</h2>
+        <p class="soft">Un service a tiempo evita que el equipo se caliente, se ponga lento o se rompa.</p>
+      </div>
+      <ul>
+        {service.map((s) => (
+          <li><h3>{s.titulo}</h3><p>{s.texto}</p></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; }
+  .intro p { color: var(--soft); margin: 0; font-size: 17px; }
+  .equipos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  .equipo { background: linear-gradient(180deg, var(--panel), var(--bg2)); border: 1px solid var(--line); border-radius: 14px; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; transition: border-color .2s, transform .2s; }
+  .equipo:hover { border-color: #2d4a80; transform: translateY(-3px); }
+  svg { width: 56px; height: 56px; }
+
+  .service { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 48px; margin-top: clamp(48px, 6vw, 80px); align-items: start; }
+  .service ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+  .service li { border-top: 1px solid var(--line); padding: 16px 0 16px 22px; position: relative; }
+  .service li::before { content: ""; position: absolute; left: 0; top: 23px; width: 8px; height: 8px; border-radius: 50%; background: var(--led); box-shadow: 0 0 8px var(--led); }
+  .service h3 { font-size: 18px; }
+  .service li p { margin: 4px 0 0; color: var(--soft); font-size: 15px; }
+
+  @media (max-width: 1000px) {
+    .equipos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .service { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) { .intro { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) {
+    .equipos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .equipo:last-child { grid-column: 1 / -1; }
+    .service ul { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+import { negocio, waLink } from '../data/negocio';
+import ChipScene from './ChipScene.astro';
+
+const checks = ['Revisión sin cargo si reparás', `Garantía de ${negocio.garantiaDias} días`, 'Te avisamos en cada paso', 'Repuestos de calidad'];
+---
+
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div class="lead">
+      <h1>Reparamos tu notebook, PC, consola o tele</h1>
+      <p>Revisamos tu equipo, te decimos qué tiene y cuánto sale arreglarlo. Si lo reparamos con nosotros, la revisión no se cobra.</p>
+      <div class="ctas">
+        <a class="btn" href={waLink('¡Hola! Quiero consultar por una reparación')}>Consultar por WhatsApp</a>
+      </div>
+      <ul class="checks">{checks.map((c) => <li>{c}</li>)}</ul>
+    </div>
+    <ChipScene />
+  </div>
+</section>
+
+<style>
+  .hero { background: radial-gradient(ellipse at 75% 60%, #0d2350 0%, var(--bg) 60%); padding-block: clamp(24px, 4vw, 56px); }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px 32px; align-items: center; }
+  h1 { font-size: clamp(38px, 5.4vw, 64px); }
+  .lead { display: grid; gap: 22px; }
+  .lead p { font-size: 18px; color: var(--soft); max-width: 32em; margin: 0; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 8px 24px; font-size: 15px; color: var(--soft); }
+  .checks li::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--led); border-radius: 50%; margin-right: 10px; box-shadow: 0 0 8px var(--led); }
+  /* En el celu: título, texto, animación, botón y checks */
+  @media (max-width: 760px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); }
+    .lead { display: contents; }
+    h1, .lead p { order: 1; }
+    .wrap > :global(.stage) { order: 2; }
+    .ctas { order: 3; }
+    .checks { order: 4; }
+  }
+  @media (max-width: 480px) { .checks { grid-template-columns: minmax(0, 1fr); } }
+</style>

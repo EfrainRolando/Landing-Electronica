@@ -1,0 +1,29 @@
+---
+import { preguntas } from '../data/negocio';
+---
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div>
+      <h2>Preguntas frecuentes</h2>
+      <p class="soft">¿No encontrás tu pregunta? Escribinos.</p>
+    </div>
+    <div>
+      {preguntas.map(([q, a], i) => (
+        <details open={i === 0}>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; }
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  summary { font-weight: 600; cursor: pointer; font-size: 17px; }
+  summary:hover { color: var(--led); }
+  details p { color: var(--soft); margin: 10px 0 0; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>

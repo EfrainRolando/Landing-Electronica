@@ -1,0 +1,52 @@
+---
+import { negocio, pasos } from '../data/negocio';
+---
+
+<section class="band" id="como">
+  <div class="wrap">
+    <div>
+      <h2>Cómo trabajamos</h2>
+      <ol>
+        {pasos.map((p, i) => (
+          <li>
+            <b>{i + 1}</b>
+            <div><h3>{p.titulo}</h3><p>{p.texto}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="ticket" aria-label="Ejemplo de orden de reparación">
+      <h3><span>Orden de reparación</span><span>N.º 0427</span></h3>
+      <dl>
+        <dt>Equipo</dt><dd>Joystick inalámbrico</dd>
+        <dt>Falla</dt><dd>Drift en el stick izquierdo</dd>
+        <dt>Diagnóstico</dt><dd>Cambio de módulo analógico</dd>
+        <dt>Revisión</dt><dd>Sin cargo (presupuesto aceptado)</dd>
+        <dt>Garantía</dt><dd>{negocio.garantiaDias} días</dd>
+      </dl>
+      <div class="track">
+        <span class="on">Recibido</span><span class="on">Presupuesto</span><span class="on">En reparación</span><span>Listo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  section { padding-top: 0; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+  ol { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 22px; }
+  li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; }
+  b { width: 48px; height: 48px; border-radius: 12px; background: var(--deep); border: 1px solid #2d4a80; color: var(--led); display: grid; place-items: center; font: 700 20px "Space Grotesk", sans-serif; }
+  li p { margin: 4px 0 0; color: var(--soft); }
+  .ticket { background: #f7f8fb; color: #141821; border-radius: 8px; padding: 24px; font-size: 15px; transform: rotate(-1.2deg); box-shadow: 0 30px 60px -30px #000, 0 0 0 1px #ffffff22; }
+  .ticket h3 { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px dashed #c8cfdc; padding-bottom: 10px; margin-bottom: 12px; }
+  dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+  dt { color: #5d6678; }
+  dd { margin: 0; font-weight: 500; }
+  .track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
+  .track span { font-size: 13px; text-align: center; padding-top: 10px; border-top: 5px solid #dde2ec; color: #5d6678; }
+  .track span.on { border-color: var(--blue); color: #141821; font-weight: 600; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .track span { font-size: 12px; } }
+</style>

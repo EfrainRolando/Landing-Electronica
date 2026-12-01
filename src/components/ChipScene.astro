@@ -1,0 +1,173 @@
+---
+// Animación 3D del hero: un chip flotando sobre una placa con pulsos recorriendo las pistas.
+// three.js se carga recién cuando la escena está en pantalla, así no frena la carga inicial.
+---
+
+<div class="stage" aria-label="Animación 3D de un chip sobre una placa electrónica">
+  <canvas></canvas>
+</div>
+
+<style>
+  .stage { position: relative; height: clamp(340px, 42vw, 540px); background: radial-gradient(circle, #0f2a5c 0%, transparent 65%); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  @media (max-width: 760px) { .stage { height: 320px; } }
+</style>
+
+<script>
+  const stage = document.querySelector<HTMLDivElement>('.stage')!;
+  const canvas = stage.querySelector('canvas')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  async function iniciar() {
+    const T = await import('three');
+
+    const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const scene = new T.Scene();
+    scene.fog = new T.Fog(0x05070d, 11, 24);
+    const cam = new T.PerspectiveCamera(34, 1, 0.1, 100);
+
+    // Luces
+    scene.add(new T.AmbientLight(0x6f86b8, 1.6));
+    const key = new T.DirectionalLight(0xffffff, 3);
+    key.position.set(4, 9, 5);
+    scene.add(key);
+    const glow = new T.PointLight(0x4cc9ff, 6, 9, 0);
+    glow.position.set(0, -0.2, 0);
+    scene.add(glow);
+    const rim = new T.PointLight(0x1e4fd8, 8, 14, 0);
+    rim.position.set(-5, 3, -4);
+    scene.add(rim);
+
+    // Placa
+    const board = new T.Group();
+    scene.add(board);
+    const plane = new T.Mesh(new T.PlaneGeometry(40, 40), new T.MeshStandardMaterial({ color: 0x081530, roughness: 0.8, metalness: 0.2 }));
+    plane.rotation.x = -Math.PI / 2;
+    plane.position.y = -0.62;
+    board.add(plane);
+    const grid = new T.GridHelper(40, 80, 0x173066, 0x0e1f45);
+    grid.position.y = -0.6;
+    board.add(grid);
+
+    // Pistas con pulsos de luz
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const traceMat = new T.LineBasicMaterial({ color: 0x2f7fd6, transparent: true, opacity: 0.75 });
+    const padMat = new T.MeshStandardMaterial({ color: 0xc9a24a, metalness: 0.9, roughness: 0.3 });
+    const pulseMat = new T.MeshBasicMaterial({ color: 0x8adcff });
+    type Seg = [InstanceType<typeof T.Vector3>, InstanceType<typeof T.Vector3>, number, number];
+    const paths: { segs: Seg[]; len: number; p: InstanceType<typeof T.Mesh>; off: number; sp: number }[] = [];
+    const y = -0.58;
+
+    for (let side = 0; side < 4; side++) {
+      for (let k = 0; k < 5; k++) {
+        const a = -1.1 + k * 0.55, out = 2.3 + rnd() * 1.6, bend = (rnd() - 0.5) * 4, end = 9 + rnd() * 3;
+        let pts = [[a, 1.75], [a, out], [a + bend, out + Math.abs(bend)], [a + bend, end]];
+        pts = pts.map(([u, v]) => (side === 0 ? [u, v] : side === 1 ? [u, -v] : side === 2 ? [v, u] : [-v, u]));
+        const v3 = pts.map(([x, z]) => new T.Vector3(x, y, z));
+        board.add(new T.Line(new T.BufferGeometry().setFromPoints(v3), traceMat));
+        const pad = new T.Mesh(new T.CylinderGeometry(0.09, 0.09, 0.02, 16), padMat);
+        pad.position.copy(v3[2]);
+        board.add(pad);
+        const segs: Seg[] = [];
+        let len = 0;
+        for (let i = 1; i < v3.length; i++) {
+          const d = v3[i].distanceTo(v3[i - 1]);
+          segs.push([v3[i - 1], v3[i], len, d]);
+          len += d;
+        }
+        const p = new T.Mesh(new T.SphereGeometry(0.07, 10, 10), pulseMat);
+        board.add(p);
+        paths.push({ segs, len, p, off: rnd(), sp: 0.12 + rnd() * 0.12 });
+      }
+    }
+
+    // Chip con el logo
+    const chip = new T.Group();
+    scene.add(chip);
+    chip.add(new T.Mesh(new T.BoxGeometry(3, 0.36, 3), new T.MeshStandardMaterial({ color: 0x0c111c, metalness: 0.5, roughness: 0.35 })));
+    await document.fonts.ready;
+    const lc = document.createElement('canvas');
+    lc.width = lc.height = 512;
+    const g = lc.getContext('2d')!;
+    g.fillStyle = '#141b2b'; g.fillRect(0, 0, 512, 512);
+    g.strokeStyle = '#2a3a5e'; g.lineWidth = 6; g.strokeRect(30, 30, 452, 452);
+    g.textAlign = 'center';
+    g.fillStyle = '#4cc9ff'; g.font = '700 150px "Space Grotesk", sans-serif'; g.fillText('DB', 256, 270);
+    g.fillStyle = '#9fb0c8'; g.font = '600 40px Inter, sans-serif'; g.fillText('DON BOSCO', 256, 350);
+    g.font = '500 30px Inter, sans-serif'; g.fillText('EDB-2026', 256, 400);
+    g.beginPath(); g.arc(70, 70, 16, 0, 7); g.fillStyle = '#2a3a5e'; g.fill();
+    const tex = new T.CanvasTexture(lc);
+    tex.colorSpace = T.SRGBColorSpace;
+    const top = new T.Mesh(new T.PlaneGeometry(2.6, 2.6), new T.MeshStandardMaterial({ map: tex, metalness: 0.3, roughness: 0.5 }));
+    top.rotation.x = -Math.PI / 2;
+    top.position.y = 0.181;
+    chip.add(top);
+    const pinG = new T.BoxGeometry(0.14, 0.07, 0.42);
+    const pinM = new T.MeshStandardMaterial({ color: 0xd7dde8, metalness: 1, roughness: 0.25 });
+    for (let side = 0; side < 4; side++) {
+      for (let k = 0; k < 9; k++) {
+        const m = new T.Mesh(pinG, pinM), a = -1.2 + k * 0.3;
+        if (side < 2) m.position.set(a, -0.1, side ? -1.66 : 1.66);
+        else { m.rotation.y = Math.PI / 2; m.position.set(side === 2 ? 1.66 : -1.66, -0.1, a); }
+        chip.add(m);
+      }
+    }
+    const ring = new T.Mesh(new T.RingGeometry(2.3, 2.36, 64), new T.MeshBasicMaterial({ color: 0x4cc9ff, transparent: true, opacity: 0.35, side: T.DoubleSide }));
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = -0.57;
+    scene.add(ring);
+
+    // Interacción y tamaño
+    let mx = 0, my = 0;
+    stage.addEventListener('pointermove', (e) => {
+      const b = stage.getBoundingClientRect();
+      mx = (e.clientX - b.left) / b.width - 0.5;
+      my = (e.clientY - b.top) / b.height - 0.5;
+    });
+    stage.addEventListener('pointerleave', () => { mx = 0; my = 0; });
+    const resize = () => {
+      const W = stage.clientWidth, H = stage.clientHeight;
+      renderer.setSize(W, H, false);
+      cam.aspect = W / H;
+      cam.position.set(0, W < 520 ? 8.5 : 7, W < 520 ? 11 : 9.5);
+      cam.updateProjectionMatrix();
+    };
+    new ResizeObserver(() => { resize(); if (still) frame(1500); }).observe(stage);
+    resize();
+
+    const at = (P: (typeof paths)[number], t: number) => {
+      const d = (t * P.len) % P.len;
+      for (const [a, b, s0, l] of P.segs) if (d <= s0 + l) return a.clone().lerp(b, (d - s0) / l);
+      return P.segs[P.segs.length - 1][1];
+    };
+
+    function frame(ms: number) {
+      const t = ms / 1000;
+      chip.position.y = 0.35 + Math.sin(t * 1.4) * 0.12;
+      chip.rotation.y = t * 0.25;
+      board.rotation.y = t * 0.05;
+      const ph = (t * 0.6) % 1, rs = 1 + ph * 0.9;
+      ring.scale.set(rs, rs, rs);
+      (ring.material as InstanceType<typeof T.MeshBasicMaterial>).opacity = 0.4 * (1 - ph);
+      glow.intensity = 6 + Math.sin(t * 2.2) * 1.8;
+      for (const P of paths) P.p.position.copy(at(P, P.off + t * P.sp * 0.4));
+      cam.position.x += (mx * 3 - cam.position.x) * 0.05;
+      cam.lookAt(0, -my * 0.8, 0);
+      renderer.render(scene, cam);
+    }
+
+    // Pausar la animación cuando el hero no se ve, para no gastar batería
+    if (still) frame(1500);
+    else new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? frame : null)).observe(stage);
+  }
+
+  // Cargar three.js recién cuando la escena aparece en pantalla
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    iniciar().catch(() => { /* sin WebGL: queda el degradado de fondo */ });
+  }, { rootMargin: '200px' });
+  io.observe(stage);
+</script>

@@ -1,0 +1,37 @@
+/* Tokens y estilos base. Cada sección tiene sus propios estilos dentro de su componente. */
+:root {
+  color-scheme: dark;
+  --bg: #05070d;
+  --bg2: #08101f;
+  --ink: #e8eef8;
+  --soft: #9fb0c8;
+  --blue: #1e4fd8;
+  --deep: #0b1a3a;
+  --led: #4cc9ff;
+  --led2: #8adcff;
+  --line: #1a2742;
+  --panel: #0b1324;
+  --gutter: max(5vw, 16px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; overflow-x: clip; margin: 0; }
+h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; letter-spacing: -.02em; line-height: 1.05; margin: 0; }
+h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 12px; }
+h3 { font-size: 20px; }
+a { color: inherit; }
+
+.band { padding: clamp(40px, 5vw, 80px) var(--gutter); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.soft { color: var(--soft); }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--led); color: #03101c; font-weight: 600; text-decoration: none; border: 0; border-radius: 10px; padding: 14px 22px; font-size: 16px; cursor: pointer; min-height: 48px; box-shadow: 0 0 24px -6px var(--led); transition: background .15s, box-shadow .15s; }
+.btn:hover { background: var(--led2); box-shadow: 0 0 32px -4px var(--led); }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.btn.sm { padding: 8px 14px; min-height: 40px; font-size: 15px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

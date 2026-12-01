@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import { negocio } from '../data/negocio';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${negocio.nombre} | Reparación de notebooks, PCs, consolas y TVs`,
+  description = `Servicio técnico de notebooks, PCs, PS4, PS5, joysticks y televisores. Revisión sin cargo si reparás y ${negocio.garantiaDias} días de garantía.`,
+} = Astro.props;
+
+// Datos estructurados para que Google entienda que es un negocio local
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ElectronicsStore',
+  name: negocio.nombre,
+  url: negocio.url,
+  telephone: `+${negocio.whatsapp}`,
+  address: { '@type': 'PostalAddress', streetAddress: negocio.direccion, addressCountry: 'AR' },
+  description,
+};
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#05070d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={negocio.url} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_AR" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
