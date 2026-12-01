@@ -21,8 +21,10 @@
   async function iniciar() {
     const T = await import('three');
 
-    const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    // En celulares se baja la calidad (menos píxeles, sin antialias y a 30 cuadros por segundo) para que no se trabe
+    const liviano = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+    const renderer = new T.WebGLRenderer({ canvas, antialias: !liviano, alpha: true, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, liviano ? 1.25 : 2));
     const scene = new T.Scene();
     scene.fog = new T.Fog(0x0c3036, 11, 24);
     const cam = new T.PerspectiveCamera(34, 1, 0.1, 100);
@@ -139,11 +141,15 @@
 
     const at = (P: (typeof paths)[number], t: number) => {
       const d = (t * P.len) % P.len;
-      for (const [a, b, s0, l] of P.segs) if (d <= s0 + l) return a.clone().lerp(b, (d - s0) / l);
-      return P.segs[P.segs.length - 1][1];
+      // Reutiliza la posición del pulso en vez de crear un vector nuevo en cada cuadro
+      for (const [a, b, s0, l] of P.segs) if (d <= s0 + l) return P.p.position.copy(a).lerp(b, (d - s0) / l);
+      return P.p.position.copy(P.segs[P.segs.length - 1][1]);
     };
 
+    let ultimo = 0;
     function frame(ms: number) {
+      if (liviano && ms - ultimo < 32) return; // ~30 fps en celular
+      ultimo = ms;
       const t = ms / 1000;
       chip.position.y = 0.35 + Math.sin(t * 1.4) * 0.12;
       chip.rotation.y = t * 0.25;
@@ -152,7 +158,7 @@
       ring.scale.set(rs, rs, rs);
       (ring.material as InstanceType<typeof T.MeshBasicMaterial>).opacity = 0.4 * (1 - ph);
       glow.intensity = 6 + Math.sin(t * 2.2) * 1.8;
-      for (const P of paths) P.p.position.copy(at(P, P.off + t * P.sp * 0.4));
+      for (const P of paths) at(P, P.off + t * P.sp * 0.4);
       cam.position.x += (mx * 3 - cam.position.x) * 0.05;
       cam.lookAt(0, -my * 0.8, 0);
       renderer.render(scene, cam);

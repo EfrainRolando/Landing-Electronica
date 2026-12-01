@@ -60,14 +60,16 @@ src/
   - Texto `#eef6f5`, secundario `#9dbdbb`
 - Tipografía: **Space Grotesk** (títulos) + **Inter** (texto).
 - **Animación 3D** (`ChipScene.astro`): chip "DB / DON BOSCO" flotando sobre una placa con pistas verde agua y pulsos naranjas; sigue al mouse. three.js se carga recién cuando la escena aparece en pantalla y se pausa fuera de vista; respeta `prefers-reduced-motion`. Sus colores están en hexadecimal dentro del componente, no en `global.css`.
+- Botón "← Volver al menú" arriba y abajo de cada página interna (el dueño lo quiere aunque el menú tenga "Inicio").
 - El footer queda siempre abajo; en páginas cortas el contenido se centra verticalmente. Footer a 18 px en desktop.
 - Botón flotante de WhatsApp verde (color oficial, a propósito).
 
 ## Reglas de negocio (ya reflejadas en los textos)
 
-- **Revisión sin cargo si el cliente acepta la reparación**; si no la acepta, se cobra un costo de revisión (no se publica el monto). No se da precio sin ver el equipo.
+- **Presupuesto:** en la mayoría de los casos se da por WhatsApp, sin traer el equipo. Solo si la falla es compleja hay que traerlo para revisarlo.
+- **Revisión sin cargo si el cliente acepta la reparación**; si no la acepta, se cobra un costo de revisión (no se publica el monto).
 - **Garantía: 60 días.**
-- **Horario de atención de consultas:** lunes a viernes 9 a 18 h, sábados 9 a 15 h.
+- **Horario de atención de consultas:** lunes a viernes 9 a 18 h, sábados 9 a 13 h.
 - **Dirección:** José María Terrero 168, Barrio Don Bosco, Córdoba.
 - **WhatsApp del negocio:** 351 379-9931 (`5493513799931` en los links).
 - Medios de pago: efectivo, transferencia o Mercado Pago (confirmar con el dueño).

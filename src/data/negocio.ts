@@ -8,7 +8,7 @@ export const negocio = {
   direccion: 'José María Terrero 168',
   barrio: 'Barrio Don Bosco',
   ciudad: 'Córdoba',
-  horarios: ['Lunes a viernes de 9 a 18 h', 'Sábados de 9 a 15 h'],
+  horarios: ['Lunes a viernes de 9 a 18 h', 'Sábados de 9 a 13 h'],
   garantiaDias: 60,
   mediosDePago: 'Efectivo, transferencia o Mercado Pago',
   // Dirección pública actual; cambiar cuando se compre el dominio .com.ar (también en astro.config.mjs)
@@ -42,9 +42,9 @@ export const service = [
 ];
 
 export const pasos = [
-  { titulo: 'Traés el equipo', texto: 'Antes podés escribirnos por WhatsApp con una foto o un video de la falla.' },
-  { titulo: 'Revisión y presupuesto', texto: 'Lo abrimos, encontramos la falla y te pasamos el precio. No reparamos nada sin tu OK.' },
-  { titulo: 'Reparación con garantía', texto: `Si aceptás, la revisión es sin cargo. Te avisamos cuando está listo y retirás con ${negocio.garantiaDias} días de garantía.` },
+  { titulo: 'Nos escribís por WhatsApp', texto: 'Contanos qué le pasa al equipo. Si podés, mandá una foto o un video de la falla.' },
+  { titulo: 'Te pasamos el presupuesto', texto: 'En la mayoría de los casos te lo damos por WhatsApp. Si la falla es compleja, traés el equipo y lo revisamos.' },
+  { titulo: 'Reparación con garantía', texto: `No reparamos nada sin tu OK. Te avisamos cuando está listo y retirás con ${negocio.garantiaDias} días de garantía.` },
 ];
 
 export const ventajas = [
@@ -55,8 +55,8 @@ export const ventajas = [
 ];
 
 export const preguntas = [
-  ['¿Cuánto sale la revisión?', 'Si aceptás el presupuesto y reparamos el equipo, la revisión es sin cargo. Si decidís no repararlo, se cobra un costo de revisión que te informamos al recibir el equipo.'],
-  ['¿Por qué no me pasan el precio por WhatsApp?', 'Porque una misma falla puede tener varias causas. Con fotos o videos te damos una idea, pero el precio cerrado lo damos después de abrir el equipo.'],
+  ['¿Me pueden pasar el presupuesto por WhatsApp?', 'Sí, en la mayoría de los casos. Contanos qué le pasa al equipo y, si podés, mandá fotos o un video. Si la falla es compleja, vamos a necesitar que traigas el equipo para revisarlo.'],
+  ['¿Cuánto sale la revisión?', 'Si hace falta revisar el equipo y después lo reparamos con nosotros, la revisión es sin cargo. Si decidís no repararlo, se cobra un costo de revisión que te informamos al recibir el equipo.'],
   ['¿Cuánto tarda una reparación?', 'Depende de la falla y del repuesto. Te damos el plazo junto con el presupuesto y te avisamos por WhatsApp cuando está listo.'],
   ['¿Pierdo mis archivos?', 'No borramos nada salvo que haga falta, y en ese caso te avisamos antes. Si querés, hacemos un backup.'],
   ['¿Qué cubre la garantía?', `${negocio.garantiaDias} días sobre la falla reparada y los repuestos que cambiamos.`],
