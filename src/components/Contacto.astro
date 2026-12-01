@@ -8,8 +8,7 @@ import { negocio, waLink } from '../data/negocio';
     <div class="info">
       <h2>Contanos qué le pasa a tu equipo</h2>
       <p><strong>WhatsApp y teléfono</strong>{negocio.telefonoVisible}</p>
-      <p><strong>Dirección</strong>{negocio.direccion}</p>
-      <p><strong>Horario</strong>{negocio.horario}</p>
+      <p>Completá el formulario y se abre WhatsApp con tu consulta lista para enviar. Si preferís, escribinos directo.</p>
     </div>
 
     <form id="form-wa" data-wa={waLink()}>
@@ -36,20 +35,30 @@ import { negocio, waLink } from '../data/negocio';
   form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
   label { display: grid; gap: 6px; font-size: 15px; font-weight: 500; }
   .full { grid-column: 1 / -1; justify-content: center; }
-  input, select, textarea { font: 16px Inter, sans-serif; padding: 11px 12px; border: 1.5px solid #24345a; border-radius: 8px; background: var(--bg); color: var(--ink); }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--led); border-color: var(--led); }
+  input, select, textarea { font: 16px Inter, sans-serif; padding: 11px 12px; border: 1.5px solid #1f5359; border-radius: 8px; background: var(--bg); color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--acento); border-color: var(--acento); }
   @media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 480px) { form { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>
+  import { abrirWhatsApp } from '../scripts/whatsapp';
   const form = document.querySelector<HTMLFormElement>('#form-wa')!;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = new FormData(form);
     const v = (k: string) => String(d.get(k) ?? '').trim();
-    const modelo = v('modelo') ? ` (${v('modelo')})` : '';
-    const texto = `¡Hola! Soy ${v('nombre')}. Tengo un/a ${v('equipo')}${modelo}. Le pasa: ${v('falla')}`;
-    window.location.href = `${form.dataset.wa}?text=${encodeURIComponent(texto)}`;
+    // Mensaje ordenado; los *asteriscos* se ven en negrita en WhatsApp
+    const lineas = [
+      '¡Hola! Quiero hacer una consulta por una reparación.',
+      '',
+      `*Nombre:* ${v('nombre')}`,
+      `*Equipo:* ${v('equipo')}`,
+      v('modelo') ? `*Marca y modelo:* ${v('modelo')}` : null,
+      `*Qué le pasa:* ${v('falla')}`,
+    ].filter((l) => l !== null);
+    const texto = lineas.join('\n');
+    form.reset();
+    abrirWhatsApp(`${form.dataset.wa}?text=${encodeURIComponent(texto)}`);
   });
 </script>

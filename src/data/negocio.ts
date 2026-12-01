@@ -3,17 +3,23 @@
 
 export const negocio = {
   nombre: 'Electrónica Don Bosco',
-  // TODO: reemplazar por los datos reales
-  whatsapp: '5491155550000', // formato internacional sin + ni espacios
-  telefonoVisible: '11 5555-0000',
-  direccion: 'Av. Siempre Viva 1234, CABA',
-  horario: 'Lunes a viernes de 10 a 19 h · Sábados de 10 a 13 h',
+  whatsapp: '5493513799931', // formato internacional: 54 + 9 + característica sin 0 + número sin 15
+  telefonoVisible: '351 379-9931',
+  direccion: 'José María Terrero 168',
+  barrio: 'Barrio Don Bosco',
+  ciudad: 'Córdoba',
+  horarios: ['Lunes a viernes de 9 a 18 h', 'Sábados de 9 a 15 h'],
   garantiaDias: 60,
   mediosDePago: 'Efectivo, transferencia o Mercado Pago',
-  url: 'https://electronicadonbosco.com.ar',
+  // Dirección pública actual; cambiar cuando se compre el dominio .com.ar (también en astro.config.mjs)
+  url: 'https://landing-electronica.electronicadonbosco.workers.dev',
 };
 
-export const waLink = (texto?: string) =>
+export const direccionCompleta = `${negocio.direccion}, ${negocio.barrio}, ${negocio.ciudad}`;
+
+export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${negocio.direccion}, ${negocio.ciudad}, Argentina`)}`;
+
+export const waLink =(texto?: string) =>
   `https://wa.me/${negocio.whatsapp}${texto ? `?text=${encodeURIComponent(texto)}` : ''}`;
 
 // Equipos que reparamos (sin detallar fallas: cualquier problema del equipo)

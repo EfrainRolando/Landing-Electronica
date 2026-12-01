@@ -1,12 +1,12 @@
 ---
-import { negocio, waLink } from '../data/negocio';
+import { negocio, waLink, direccionCompleta } from '../data/negocio';
 const anio = new Date().getFullYear();
 ---
 
 <footer class="band">
   <div class="wrap">
     <span>© {anio} {negocio.nombre} · Servicio técnico</span>
-    <span>{negocio.direccion}</span>
+    <span>{direccionCompleta}</span>
   </div>
 </footer>
 
@@ -15,7 +15,11 @@ const anio = new Date().getFullYear();
 </a>
 
 <style>
-  footer { background: #020306; color: var(--soft); font-size: 15px; border-top: 1px solid var(--line); padding-block: 28px; }
-  .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+  footer { background: #051a1d; color: var(--soft); font-size: 15px; border-top: 1px solid var(--line); padding-block: 28px; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: center; }
+  /* En la compu, letra más grande y con un poco más de aire (dejando lugar al botón de WhatsApp) */
+  @media (min-width: 900px) {
+    footer { font-size: 18px; padding-block: 36px; padding-right: calc(var(--gutter) + 72px); }
+  }
   .wa { position: fixed; right: 16px; bottom: 16px; width: 60px; height: 60px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 6px 18px -6px #000; z-index: 15; }
 </style>

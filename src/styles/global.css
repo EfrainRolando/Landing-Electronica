@@ -1,22 +1,28 @@
 /* Tokens y estilos base. Cada sección tiene sus propios estilos dentro de su componente. */
 :root {
   color-scheme: dark;
-  --bg: #05070d;
-  --bg2: #08101f;
-  --ink: #e8eef8;
-  --soft: #9fb0c8;
-  --blue: #1e4fd8;
-  --deep: #0b1a3a;
-  --led: #4cc9ff;
-  --led2: #8adcff;
-  --line: #1a2742;
-  --panel: #0b1324;
+  /* Paleta "Petróleo y naranja" */
+  --bg: #0c3036;       /* petróleo: fondo principal */
+  --bg2: #082428;      /* petróleo más oscuro: bandas alternas */
+  --ink: #eef6f5;      /* texto principal */
+  --soft: #9dbdbb;     /* texto secundario */
+  --agua: #3fb8a8;     /* verde agua: detalles secundarios */
+  --hondo: #0a2a2f;    /* fondo de bloques destacados */
+  --acento: #ff7a1a;   /* naranja: botones y acciones */
+  --acento2: #ff9445;  /* naranja hover */
+  --sobre-acento: #1a0b00; /* texto sobre naranja */
+  --line: #1a4a50;     /* bordes */
+  --panel: #103a40;    /* tarjetas */
   --gutter: max(5vw, 16px);
 }
 
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { background: var(--bg); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; overflow-x: clip; margin: 0; }
+/* El footer queda siempre abajo de todo, aunque la página tenga poco contenido */
+body { display: flex; flex-direction: column; min-height: 100svh; }
+/* Si la página es corta, el contenido queda centrado entre el header y el footer */
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; letter-spacing: -.02em; line-height: 1.05; margin: 0; }
 h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 12px; }
 h3 { font-size: 20px; }
@@ -26,8 +32,8 @@ a { color: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; }
 .soft { color: var(--soft); }
 
-.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--led); color: #03101c; font-weight: 600; text-decoration: none; border: 0; border-radius: 10px; padding: 14px 22px; font-size: 16px; cursor: pointer; min-height: 48px; box-shadow: 0 0 24px -6px var(--led); transition: background .15s, box-shadow .15s; }
-.btn:hover { background: var(--led2); box-shadow: 0 0 32px -4px var(--led); }
+.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--acento); color: var(--sobre-acento); font-weight: 600; text-decoration: none; border: 0; border-radius: 10px; padding: 14px 22px; font-size: 16px; cursor: pointer; min-height: 48px; box-shadow: 0 0 24px -6px var(--acento); transition: background .15s, box-shadow .15s; }
+.btn:hover { background: var(--acento2); box-shadow: 0 0 32px -4px var(--acento); }
 .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .btn.sm { padding: 8px 14px; min-height: 40px; font-size: 15px; }
 

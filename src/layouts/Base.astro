@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { negocio } from '../data/negocio';
 
 interface Props {
@@ -7,10 +9,9 @@ interface Props {
   description?: string;
 }
 
-const {
-  title = `${negocio.nombre} | Reparación de notebooks, PCs, consolas y TVs`,
-  description = `Servicio técnico de notebooks, PCs, PS4, PS5, joysticks y televisores. Revisión sin cargo si reparás y ${negocio.garantiaDias} días de garantía.`,
-} = Astro.props;
+const descripcionBase = `Servicio técnico de notebooks, PCs, PS4, PS5, joysticks y televisores en ${negocio.barrio}, ${negocio.ciudad}. Revisión sin cargo si reparás y ${negocio.garantiaDias} días de garantía.`;
+const { title, description = descripcionBase } = Astro.props;
+const tituloCompleto = title ? `${title} | ${negocio.nombre}` : `${negocio.nombre} | Reparación de notebooks, PCs, consolas y TVs`;
 
 // Datos estructurados para que Google entienda que es un negocio local
 const schema = {
@@ -19,8 +20,9 @@ const schema = {
   name: negocio.nombre,
   url: negocio.url,
   telephone: `+${negocio.whatsapp}`,
-  address: { '@type': 'PostalAddress', streetAddress: negocio.direccion, addressCountry: 'AR' },
-  description,
+  address: { '@type': 'PostalAddress', streetAddress: negocio.direccion, addressLocality: negocio.ciudad, addressRegion: 'Córdoba', addressCountry: 'AR' },
+  openingHours: ['Mo-Fr 09:00-18:00', 'Sa 09:00-15:00'],
+  description: descripcionBase,
 };
 ---
 
@@ -29,14 +31,14 @@ const schema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{tituloCompleto}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#05070d" />
+    <meta name="theme-color" content="#0c3036" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={negocio.url} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, negocio.url)} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="es_AR" />
 
@@ -47,6 +49,21 @@ const schema = {
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body>
-    <slot />
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Todos los links a WhatsApp abren en otra pestaña (o en la app, en el celu)
+      // y la landing vuelve al inicio, lista para el próximo visitante.
+      import { volverAlInicio } from '../scripts/whatsapp';
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]').forEach((a) => {
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.addEventListener('click', volverAlInicio);
+      });
+    </script>
   </body>
 </html>

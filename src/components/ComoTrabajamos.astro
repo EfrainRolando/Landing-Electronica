@@ -33,11 +33,10 @@ import { negocio, pasos } from '../data/negocio';
 </section>
 
 <style>
-  section { padding-top: 0; }
   .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
   ol { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 22px; }
   li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; }
-  b { width: 48px; height: 48px; border-radius: 12px; background: var(--deep); border: 1px solid #2d4a80; color: var(--led); display: grid; place-items: center; font: 700 20px "Space Grotesk", sans-serif; }
+  b { width: 48px; height: 48px; border-radius: 12px; background: var(--hondo); border: 1px solid #2a6a70; color: var(--acento); display: grid; place-items: center; font: 700 20px "Space Grotesk", sans-serif; }
   li p { margin: 4px 0 0; color: var(--soft); }
   .ticket { background: #f7f8fb; color: #141821; border-radius: 8px; padding: 24px; font-size: 15px; transform: rotate(-1.2deg); box-shadow: 0 30px 60px -30px #000, 0 0 0 1px #ffffff22; }
   .ticket h3 { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px dashed #c8cfdc; padding-bottom: 10px; margin-bottom: 12px; }
@@ -46,7 +45,7 @@ import { negocio, pasos } from '../data/negocio';
   dd { margin: 0; font-weight: 500; }
   .track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
   .track span { font-size: 13px; text-align: center; padding-top: 10px; border-top: 5px solid #dde2ec; color: #5d6678; }
-  .track span.on { border-color: var(--blue); color: #141821; font-weight: 600; }
+  .track span.on { border-color: var(--agua); color: #141821; font-weight: 600; }
   @media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 480px) { .track span { font-size: 12px; } }
 </style>

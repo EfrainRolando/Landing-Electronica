@@ -1,0 +1,47 @@
+---
+// Mapa embebido de Google Maps (no necesita API key). Todo el cuadro es un link que abre Maps.
+import { negocio, mapsLink } from '../data/negocio';
+
+const embed = `https://maps.google.com/maps?q=${encodeURIComponent(`${negocio.direccion}, ${negocio.ciudad}, Argentina`)}&z=16&output=embed`;
+---
+
+<section class="band" id="ubicacion">
+  <div class="wrap">
+    <div class="datos">
+      <h2>Dónde estamos</h2>
+      <p class="dir">{negocio.direccion}<br /><span>{negocio.barrio}, {negocio.ciudad}</span></p>
+      <div class="horarios">
+        <strong>Horario de atención</strong>
+        {negocio.horarios.map((h) => <span>{h}</span>)}
+      </div>
+      <a class="btn" href={mapsLink} target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+
+    <a class="mapa" href={mapsLink} target="_blank" rel="noopener" aria-label={`Abrir ${negocio.direccion} en Google Maps`}>
+      <iframe src={embed} title={`Mapa: ${negocio.direccion}, ${negocio.ciudad}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
+      <span class="aviso">Tocá para abrir en Google Maps</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px 48px; align-items: center; }
+  .datos { display: grid; gap: 20px; justify-items: start; }
+  .dir { margin: 0; font: 700 clamp(22px, 2.4vw, 28px)/1.2 "Space Grotesk", sans-serif; }
+  .dir span { font: 400 17px Inter, sans-serif; color: var(--soft); }
+  .horarios { display: grid; gap: 2px; color: var(--soft); }
+  .horarios strong { color: var(--ink); margin-bottom: 4px; }
+
+  .mapa { position: relative; display: block; height: clamp(280px, 32vw, 400px); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+  /* El iframe no recibe clics: todo el cuadro funciona como link */
+  iframe { width: 100%; height: 100%; border: 0; pointer-events: none; filter: invert(.9) hue-rotate(180deg) saturate(.8) brightness(.95); }
+  .aviso { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--acento); color: var(--sobre-acento); font-weight: 600; font-size: 15px; padding: 10px 18px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 20px -6px #000; transition: transform .15s; }
+  .mapa:hover .aviso { transform: translateX(-50%) translateY(-3px); }
+  .mapa:hover { border-color: var(--acento); }
+  .mapa:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  @media (max-width: 760px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); }
+    .mapa { height: 300px; }
+  }
+</style>
