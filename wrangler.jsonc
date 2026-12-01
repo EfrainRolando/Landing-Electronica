@@ -1,0 +1,9 @@
+// Configuración de Cloudflare: sitio estático, se sirve la carpeta dist que genera Astro
+{
+  "name": "landing-electronica",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
