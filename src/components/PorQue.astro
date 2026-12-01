@@ -16,7 +16,10 @@ import { ventajas } from '../data/negocio';
 <style>
   section { background: linear-gradient(180deg, var(--hondo), var(--bg)); }
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 28px; }
-  .big { font: 700 clamp(32px, 3.6vw, 44px) "Space Grotesk", sans-serif; color: var(--acento); white-space: nowrap; }
-  p { color: var(--soft); margin: 6px 0 0; }
+  /* El dato puede bajar de línea si no entra, así no se pisa con la columna de al lado */
+  .big { font: 700 clamp(30px, 3.2vw, 42px)/1.05 "Space Grotesk", sans-serif; color: var(--acento); overflow-wrap: break-word; }
+  p { color: var(--soft); margin: 8px 0 0; }
   @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Celular: una ventaja debajo de la otra */
+  @media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 </style>
