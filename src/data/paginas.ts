@@ -2,6 +2,7 @@
 export const paginas = [
   { href: '/#servicios', titulo: 'Servicios' },
   { href: '/#como', titulo: 'Cómo trabajamos' },
+  { href: '/#nosotros', titulo: 'Quiénes somos' },
   { href: '/#faq', titulo: 'Preguntas' },
   { href: '/#ubicacion', titulo: 'Ubicación' },
   { href: '/#contacto', titulo: 'Contacto' },

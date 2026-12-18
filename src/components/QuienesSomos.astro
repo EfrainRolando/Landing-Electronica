@@ -1,0 +1,32 @@
+---
+import { equipo } from '../data/negocio';
+---
+
+<section class="band" id="nosotros">
+  <div class="wrap">
+    <h2>Quiénes somos</h2>
+    <div class="grid">
+      {equipo.map((p) => (
+        <article>
+          <img src={p.foto} alt={p.nombre} width="640" height="800" loading="lazy" decoding="async" />
+          <div>
+            <h3>{p.nombre}</h3>
+            {p.texto.map((t) => <p>{t}</p>)}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+  article { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 22px; align-items: center; background: linear-gradient(180deg, var(--panel), var(--bg2)); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; display: block; }
+  h3 { font-size: 24px; margin-bottom: 10px; }
+  p { color: var(--soft); margin: 0 0 6px; }
+  /* Tablet y celu: una tarjeta debajo de la otra */
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  /* Celu chico: la foto arriba del texto */
+  @media (max-width: 480px) { article { grid-template-columns: minmax(0, 1fr); } img { max-width: 280px; } }
+</style>

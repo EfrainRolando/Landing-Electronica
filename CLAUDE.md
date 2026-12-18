@@ -49,6 +49,7 @@ Todo está en `/`, una sección debajo de otra. El menú y los atajos bajan a ca
 | Portada | Pantalla completa: título "Reparamos tu notebook, PC, consola o tele", chip 3D, botón WhatsApp y atajos a cada sección |
 | `#servicios` | Equipos que reparamos (solo nombre + ícono, sin fallas) + "Service y mantenimiento" |
 | `#como` | 3 pasos + orden de reparación de ejemplo, seguido de "Por qué traerlo acá" |
+| `#nosotros` | Quiénes somos: Javier y Efrain Rolando, con foto y descripción (datos en `equipo` de `negocio.ts`, fotos en `public/equipo/`) |
 | `#faq` | Preguntas frecuentes |
 | `#ubicacion` | Dirección, horarios y mapa de Google embebido; todo el cuadro abre Google Maps |
 | `#contacto` | Formulario que arma el mensaje y abre WhatsApp (no hay backend) |
@@ -65,6 +66,7 @@ Todo está en `/`, una sección debajo de otra. El menú y los atajos bajan a ca
 - Se sacó "← Volver al menú" al pasar a página única. En el celu, el menú hamburguesa se cierra al tocar una sección.
 - El footer queda siempre abajo. Footer a 18 px en desktop.
 - Botón flotante de WhatsApp verde (color oficial, a propósito).
+- El menú pasa a hamburguesa en pantallas de hasta 1180 px (con 7 links no entra en notebooks chicas).
 - **Pantallas grandes:** a partir de 1600 px de ancho toda la página se agranda con `zoom` (variable `--zoom` en `global.css`). Si se usa `vh`/`svh` para alturas, dividir por `var(--zoom, 1)` (ver `.hero`).
 
 ## Reglas de negocio (ya reflejadas en los textos)
@@ -86,6 +88,8 @@ Todo está en `/`, una sección debajo de otra. El menú y los atajos bajan a ca
   *Qué le pasa:* …
   ```
 - Al tocar cualquier botón de WhatsApp, se abre en pestaña/app aparte y la landing vuelve a la portada (el formulario se vacía).
+
+- **Nombres y fotos de Javier y Efrain:** publicados con aprobación del dueño (2026-12-18). Las fotos se recortan y se les borran los metadatos (ubicación) antes de subirlas.
 
 ## Pendientes
 

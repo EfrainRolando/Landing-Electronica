@@ -62,3 +62,17 @@ export const preguntas = [
   ['¿Qué cubre la garantía?', `${negocio.garantiaDias} días sobre la falla reparada y los repuestos que cambiamos.`],
   ['¿Cómo pago?', `${negocio.mediosDePago}.`],
 ];
+
+// Quiénes somos (las fotos están en public/equipo/)
+export const equipo = [
+  {
+    nombre: 'Javier Rolando',
+    foto: '/equipo/javier.webp',
+    texto: ['Técnico especialista en electrónica, especializado en microelectrónica.', 'Más de 20 años reparando equipos.'],
+  },
+  {
+    nombre: 'Efrain Rolando',
+    foto: '/equipo/efrain.webp',
+    texto: ['Técnico electrónico egresado del Instituto Técnico Salesiano Villada.', 'Estudiante de 5.º año de Ingeniería en Sistemas de Información.'],
+  },
+];
