@@ -3,8 +3,8 @@
 
 export const negocio = {
   nombre: 'Electrónica Don Bosco',
-  whatsapp: '5493513799931', // formato internacional: 54 + 9 + característica sin 0 + número sin 15
-  telefonoVisible: '351 379-9931',
+  whatsapp: '5493516811616', // formato internacional: 54 + 9 + característica sin 0 + número sin 15
+  telefonoVisible: '351 681-1616',
   direccion: 'José María Terrero 168',
   barrio: 'Barrio Don Bosco',
   ciudad: 'Córdoba',

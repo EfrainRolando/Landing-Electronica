@@ -76,7 +76,7 @@ Todo está en `/`, una sección debajo de otra. El menú y los atajos bajan a ca
 - **Garantía: 60 días.**
 - **Horario de atención de consultas:** lunes a viernes 9 a 18 h, sábados 9 a 13 h.
 - **Dirección:** José María Terrero 168, Barrio Don Bosco, Córdoba.
-- **WhatsApp del negocio:** 351 379-9931 (`5493513799931` en los links).
+- **WhatsApp del negocio:** 351 681-1616 (`5493516811616` en los links).
 - Medios de pago: efectivo, transferencia o Mercado Pago (confirmar con el dueño).
 - Contacto **solo por WhatsApp** (se sacó el botón "Dejar mis datos"). El mensaje del formulario llega así:
   ```
