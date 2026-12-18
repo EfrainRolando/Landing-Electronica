@@ -121,19 +121,16 @@
     ring.position.y = -0.57;
     scene.add(ring);
 
-    // Interacción y tamaño
-    let mx = 0, my = 0;
-    stage.addEventListener('pointermove', (e) => {
-      const b = stage.getBoundingClientRect();
-      mx = (e.clientX - b.left) / b.width - 0.5;
-      my = (e.clientY - b.top) / b.height - 0.5;
-    });
-    stage.addEventListener('pointerleave', () => { mx = 0; my = 0; });
+    // Tamaño (la escena no reacciona al mouse ni al dedo: se mueve sola)
     const resize = () => {
       const W = stage.clientWidth, H = stage.clientHeight;
+      // Con el zoom de pantallas grandes, se dibuja con más resolución para que no se vea borrosa
+      const zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+      renderer.setPixelRatio(Math.min(devicePixelRatio * zoom, liviano ? 1.25 : 2));
       renderer.setSize(W, H, false);
       cam.aspect = W / H;
       cam.position.set(0, W < 520 ? 8.5 : 7, W < 520 ? 11 : 9.5);
+      cam.lookAt(0, 0, 0);
       cam.updateProjectionMatrix();
     };
     new ResizeObserver(() => { resize(); if (still) frame(1500); }).observe(stage);
@@ -148,7 +145,8 @@
 
     let ultimo = 0;
     function frame(ms: number) {
-      if (liviano && ms - ultimo < 32) return; // ~30 fps en celular
+      // ~30 fps en celular. El margen (28 en vez de 33 ms) evita saltear cuadros por variaciones mínimas, que se ven como tirones
+      if (liviano && ms - ultimo < 28) return;
       ultimo = ms;
       const t = ms / 1000;
       chip.position.y = 0.35 + Math.sin(t * 1.4) * 0.12;
@@ -159,8 +157,6 @@
       (ring.material as InstanceType<typeof T.MeshBasicMaterial>).opacity = 0.4 * (1 - ph);
       glow.intensity = 6 + Math.sin(t * 2.2) * 1.8;
       for (const P of paths) at(P, P.off + t * P.sp * 0.4);
-      cam.position.x += (mx * 3 - cam.position.x) * 0.05;
-      cam.lookAt(0, -my * 0.8, 0);
       renderer.render(scene, cam);
     }
 

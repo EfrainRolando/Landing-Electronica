@@ -22,8 +22,11 @@ import ChipScene from './ChipScene.astro';
 
 <style>
   /* La portada ocupa la pantalla entera (menos el header) */
-  .hero { background: radial-gradient(ellipse at 75% 60%, #145058 0%, var(--bg) 60%); min-height: calc(100svh - 65px); display: grid; align-items: center; padding-block: clamp(24px, 4vw, 48px); }
+  /* Se divide por el zoom de pantallas grandes, que si no agranda también el alto de la pantalla */
+  .hero { background: radial-gradient(ellipse at 75% 60%, #145058 0%, var(--bg) 60%); min-height: calc(100svh / var(--zoom, 1) - 65px); display: grid; align-items: center; padding-block: clamp(24px, 4vw, 48px); }
   .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px 32px; align-items: center; width: 100%; }
+  /* En la compu el contenido queda un poco por encima del centro: menos espacio arriba, más abajo */
+  @media (min-width: 761px) { .hero { padding-block: clamp(16px, 2vw, 32px) clamp(64px, 12vh, 160px); } }
   h1 { font-size: clamp(38px, 5.4vw, 64px); }
   .lead { display: grid; gap: 22px; }
   .lead p { font-size: 18px; color: var(--soft); max-width: 32em; margin: 0; }

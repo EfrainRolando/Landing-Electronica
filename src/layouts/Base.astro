@@ -11,7 +11,6 @@ interface Props {
 
 const descripcionBase = `Servicio técnico de notebooks, PCs, PS4, PS5, joysticks y televisores en ${negocio.barrio}, ${negocio.ciudad}. Revisión sin cargo si reparás y ${negocio.garantiaDias} días de garantía.`;
 const { title, description = descripcionBase } = Astro.props;
-const esInicio = Astro.url.pathname === '/' || Astro.url.pathname === '';
 const tituloCompleto = title ? `${title} | ${negocio.nombre}` : `${negocio.nombre} | Reparación de notebooks, PCs, consolas y TVs`;
 
 // Datos estructurados para que Google entienda que es un negocio local
@@ -52,9 +51,7 @@ const schema = {
   <body>
     <Header />
     <main>
-      {!esInicio && <div class="volver arriba"><a href="/">← Volver al menú</a></div>}
-      <div class="contenido"><slot /></div>
-      {!esInicio && <div class="volver abajo"><a href="/">← Volver al menú</a></div>}
+      <slot />
     </main>
     <Footer />
 

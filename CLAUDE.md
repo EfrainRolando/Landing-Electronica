@@ -30,26 +30,28 @@ Este archivo resume las decisiones tomadas para retomar el trabajo en una sesió
 src/
 ├── data/negocio.ts      ← TODOS los datos del negocio: WhatsApp, teléfono, dirección, horarios,
 │                          garantía, medios de pago, reparaciones, service, pasos, ventajas, preguntas
-├── data/paginas.ts      ← páginas del menú y de los atajos de la portada
+├── data/paginas.ts      ← secciones del menú y de los atajos de la portada (links /#seccion)
 ├── styles/global.css    ← paleta (variables CSS) y estilos base (.btn, .band, .wrap)
 ├── layouts/Base.astro   ← <head>, SEO, schema LocalBusiness, Header + Footer, script que hace
 │                          que los links a WhatsApp abran aparte y la landing vuelva al inicio
 ├── scripts/whatsapp.ts  ← volverAlInicio() y abrirWhatsApp()
 ├── components/          ← Header (menú + hamburguesa en celu), Hero, ChipScene (3D), Servicios,
 │                          ComoTrabajamos, PorQue, Preguntas, DondeEstamos (mapa), Contacto, Footer
-└── pages/               ← index, servicios, como-trabajamos, preguntas, ubicacion, contacto
+└── pages/               ← solo index: es una página única con scroll
 ```
 
-## Páginas
+## Página única (scroll)
 
-| Ruta | Contenido |
+Todo está en `/`, una sección debajo de otra. El menú y los atajos bajan a cada sección con scroll suave. Las rutas viejas (`/servicios`, etc.) redirigen a su sección (`redirects` en `astro.config.mjs`).
+
+| Sección (id) | Contenido |
 |---|---|
-| `/` | Portada a pantalla completa: título "Reparamos tu notebook, PC, consola o tele", chip 3D, botón WhatsApp y atajos a cada sección |
-| `/servicios` | Equipos que reparamos (solo nombre + ícono, sin fallas) + "Service y mantenimiento" |
-| `/como-trabajamos` | 3 pasos + orden de reparación de ejemplo + "Por qué traerlo acá" |
-| `/preguntas` | Preguntas frecuentes |
-| `/ubicacion` | Dirección, horarios y mapa de Google embebido; todo el cuadro abre Google Maps |
-| `/contacto` | Formulario que arma el mensaje y abre WhatsApp (no hay backend) |
+| Portada | Pantalla completa: título "Reparamos tu notebook, PC, consola o tele", chip 3D, botón WhatsApp y atajos a cada sección |
+| `#servicios` | Equipos que reparamos (solo nombre + ícono, sin fallas) + "Service y mantenimiento" |
+| `#como` | 3 pasos + orden de reparación de ejemplo, seguido de "Por qué traerlo acá" |
+| `#faq` | Preguntas frecuentes |
+| `#ubicacion` | Dirección, horarios y mapa de Google embebido; todo el cuadro abre Google Maps |
+| `#contacto` | Formulario que arma el mensaje y abre WhatsApp (no hay backend) |
 
 ## Diseño
 
@@ -59,10 +61,11 @@ src/
   - Verde agua `#3fb8a8` para detalles chicos (puntitos de listas, barra de progreso)
   - Texto `#eef6f5`, secundario `#9dbdbb`
 - Tipografía: **Space Grotesk** (títulos) + **Inter** (texto).
-- **Animación 3D** (`ChipScene.astro`): chip "DB / DON BOSCO" flotando sobre una placa con pistas verde agua y pulsos naranjas; sigue al mouse. three.js se carga recién cuando la escena aparece en pantalla y se pausa fuera de vista; respeta `prefers-reduced-motion`. Sus colores están en hexadecimal dentro del componente, no en `global.css`.
-- Botón "← Volver al menú" arriba y abajo de cada página interna (el dueño lo quiere aunque el menú tenga "Inicio").
-- El footer queda siempre abajo; en páginas cortas el contenido se centra verticalmente. Footer a 18 px en desktop.
+- **Animación 3D** (`ChipScene.astro`): chip "DB / DON BOSCO" flotando sobre una placa con pistas verde agua y pulsos naranjas; se mueve sola (no reacciona al mouse ni al dedo). three.js se carga recién cuando la escena aparece en pantalla y se pausa fuera de vista; respeta `prefers-reduced-motion`. Sus colores están en hexadecimal dentro del componente, no en `global.css`.
+- Se sacó "← Volver al menú" al pasar a página única. En el celu, el menú hamburguesa se cierra al tocar una sección.
+- El footer queda siempre abajo. Footer a 18 px en desktop.
 - Botón flotante de WhatsApp verde (color oficial, a propósito).
+- **Pantallas grandes:** a partir de 1600 px de ancho toda la página se agranda con `zoom` (variable `--zoom` en `global.css`). Si se usa `vh`/`svh` para alturas, dividir por `var(--zoom, 1)` (ver `.hero`).
 
 ## Reglas de negocio (ya reflejadas en los textos)
 
@@ -89,7 +92,7 @@ src/
 1. **Google Business Profile:** lo crea el dueño desde su cuenta (nunca pedirle credenciales). Cuando esté:
    - cambiar `mapsLink` y el mapa embebido por el link de la ficha;
    - hacer la página **/resenas** con reseñas reales copiadas de Google, agrupadas por equipo;
-   - en `/servicios`, al pasar el mouse por cada equipo mostrar "Ver reseñas →" que lleve a `/resenas#<equipo>` (en celu, visible siempre);
+   - en la sección `#servicios`, al pasar el mouse por cada equipo mostrar "Ver reseñas →" que lleve a `/resenas#<equipo>` (en celu, visible siempre);
    - sección corta al final con promedio de estrellas + "Ver todas las reseñas".
 2. Confirmar medios de pago y si hay retiro a domicilio.
 3. Logo real (hoy es un "DB" provisorio) y fotos reales del local/trabajos.
